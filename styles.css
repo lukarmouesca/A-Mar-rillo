@@ -1,0 +1,93 @@
+body {
+    background-color: white;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 150px; /* separa automáticamente */
+}
+
+/* VINILO CONTENEDOR */
+.vinilo-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+/* PORTADA */
+.portada {
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    z-index: 2;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* VINILO REALISTA */
+.vinilo {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    cursor: pointer;
+
+    /* textura realista */
+    background:
+        radial-gradient(circle at center, #111 20%, black 60%),
+        repeating-radial-gradient(circle, #222 0px, #111 2px, #000 4px);
+
+    box-shadow:
+        inset 0 0 10px rgba(255,255,255,0.1),
+        inset 0 0 30px rgba(0,0,0,0.9);
+
+    transform: translateX(0);
+    transition: transform 1s ease;
+
+    animation: girar 4s linear infinite;
+    animation-play-state: paused;
+}
+
+/* centro del disco */
+.centro {
+    width: 60px;
+    height: 60px;
+    background: #ccc;
+    border-radius: 50%;
+    position: absolute;
+    top: 110px;
+    left: 110px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* ACTIVO → sale a la derecha */
+.vinilo.activo {
+    transform: translateX(140px);
+    animation-play-state: running;
+}
+
+/* GIRO */
+@keyframes girar {
+    from { transform: rotate(0deg) translateX(140px); }
+    to { transform: rotate(360deg) translateX(140px); }
+}
+
+/* MENSAJE */
+.mensaje {
+    margin-left: 120px;
+    max-width: 300px;
+}
+
+.foto {
+    width: 100%;
+    border-radius: 10px;
+}
